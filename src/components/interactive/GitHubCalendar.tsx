@@ -157,9 +157,9 @@ export default function GitHubContributions() {
 					colorScheme={isDark ? 'dark' : 'light'}
 					showColorLegend={false}
 					showTotalCount={false}
-					blockSize={15}
+					blockSize={14}
 					blockRadius={0}
-					blockMargin={8}
+					blockMargin={6}
 					fontSize={12}
 					labels={labels}
 					renderBlock={renderBlock}
