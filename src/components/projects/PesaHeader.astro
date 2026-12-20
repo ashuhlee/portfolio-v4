@@ -12,7 +12,7 @@ import PesaChips from '@/components/projects/PesaChips.astro';
 			product + engineering team to build and ship lots of new features, and improve existing user experiences.
 		</p>
 		<p class="description stagger-in">
-			From initial implementation to testing and release, I helped bring ideas from the design stage to real-world use.
+			From initial implementation to testing and release, I helped bring ideas from the design stage to real-world use. <a class="desc-link" href="https://www.pesa.co/save" target="_blank" rel="noopener noreferrer"><span class="desc-link-primary">Learn more</span><span class="desc-link-hover">Learn more</span></a>.
 		</p>
 	</div>
 	<PesaChips />
@@ -60,6 +60,56 @@ import PesaChips from '@/components/projects/PesaChips.astro';
 
 	.description:last-child {
 		margin-bottom: 0;
+	}
+
+	.desc-link {
+		position: relative;
+		display: inline-block;
+		color: var(--color-text-primary-alt);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.desc-link::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 1.3px;
+		height: 1px;
+		background: var(--color-text-primary-alt);
+		opacity: 0.4;
+		transition: none;
+	}
+
+	.desc-link:hover::after {
+		background: var(--color-brand-pink);
+		opacity: 1;
+		transition: background 0.2s ease 0.03s, opacity 0.2s ease 0.03s;
+	}
+
+	.desc-link-primary {
+		display: block;
+		transition: none;
+	}
+
+	.desc-link-hover {
+		position: absolute;
+		top: 0;
+		left: 0;
+		color: var(--color-brand-pink);
+		opacity: 0;
+		transition: none;
+	}
+
+	.desc-link:hover .desc-link-primary {
+		opacity: 0;
+		transition: none;
+	}
+
+	.desc-link:hover .desc-link-hover {
+		opacity: 1;
+		transition: opacity 0.2s ease 0.03s;
 	}
 
 	@media (max-width: 45rem) {
