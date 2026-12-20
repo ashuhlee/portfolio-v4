@@ -22,7 +22,7 @@ const projects: Project[] = [
 		category: 'Mobile app',
 		name: 'Noted',
 		tech: 'Flutter, Supabase',
-		description: 'Lightweight app to create, update and delete personal notes. Syncs in real-time and supports drag to reorder and searching',
+		description: 'Lightweight app to create, update and delete personal notes and reminders. Syncs in real-time and supports drag to reorder and searching.',
 		image: '/images/projects/noted.webp',
 		links: [
 			{ label: 'source code', href: 'https://github.com/ashuhlee/noted' },
@@ -32,7 +32,7 @@ const projects: Project[] = [
 		category: 'Desktop app',
 		name: 'count o rama',
 		tech: 'React, Electron, TypeScript',
-		description: 'A cross platform arcade game with progressive difficulty, multiple game modes and randomized power ups',
+		description: 'A cross platform arcade game with progressive difficulty, multiple game modes and randomized power ups. Available for Windows, macOS and browser.',
 		image: '/images/projects/count-o-rama.webp',
 		links: [
 			{ label: 'play the beta', href: 'https://www.countordie.gg/', tooltipColor: '#dedede', tooltipColorStart: '#ffffff', tooltipTextColor: '#000000' },
@@ -43,7 +43,7 @@ const projects: Project[] = [
 		category: 'Terminal app',
 		name: 'starlit',
 		tech: 'Python',
-		description: 'A minimal and customizable weather package that matches any terminal theme. Over 4,000 downloads since its release',
+		description: 'A minimal and customizable weather package that matches any terminal theme. Received over 4,000 downloads since its release.',
 		image: '/images/projects/starlit.webp',
 		links: [
 			{ label: 'download', href: 'https://pypi.org/project/starlit-cli/' },
@@ -54,7 +54,7 @@ const projects: Project[] = [
 		category: 'Mobile app',
 		name: 'loggi',
 		tech: 'Swift, Firebase',
-		description: 'Log your daily meals, weight and steps, synced with the health app. Create new entries via text, speech or image uploads',
+		description: 'Log your daily meals, weight and steps, synced with the health app. Create new entries via text, speech or image uploads. Powered by Gemini 3.6 Flash.',
 		links: [
 			{ label: 'beta out soon', href: '#', disabled: true },
 		],
@@ -167,11 +167,8 @@ const firstPrimaryLink = first.links.find(l => !l.disabled);
 		const imageLinkEl = layout.querySelector<HTMLAnchorElement>('.proj-image-link');
 
 		const indicator = layout.querySelector<HTMLElement>('.proj-indicator');
-		const mq = window.matchMedia('(max-width: 44rem)');
 
-		const indicatorProps = (item: HTMLElement) => mq.matches
-			? { left: item.offsetLeft, width: item.offsetWidth }
-			: { top: item.offsetTop, height: item.offsetHeight };
+		const indicatorProps = (item: HTMLElement) => ({ left: item.offsetLeft, width: item.offsetWidth });
 
 		function moveIndicator(item: HTMLElement) {
 			if (!indicator) return;
@@ -187,7 +184,7 @@ const firstPrimaryLink = first.links.find(l => !l.disabled);
 		}
 
 		requestAnimationFrame(initIndicator);
-		mq.addEventListener('change', initIndicator);
+		window.addEventListener('resize', initIndicator);
 
 		const panel = layout.querySelector<HTMLElement>('.proj-panel');
 		const imgEl = layout.querySelector<HTMLImageElement>('.proj-panel-img');
@@ -301,25 +298,37 @@ const firstPrimaryLink = first.links.find(l => !l.disabled);
 
 	.proj-layout {
 		display: flex;
-		gap: 2rem;
-		align-items: flex-start;
+		flex-direction: column;
+		gap: 1.25rem;
+		align-items: stretch;
 	}
 
-	/* ── Sidebar ── */
+	/* ── Sidebar (tabs) ── */
 	.proj-sidebar {
-		flex: 0 0 130px;
+		flex: none;
 		display: flex;
-		flex-direction: column;
-		gap: 22px;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 2.5rem;
+		padding-bottom: 4px;
 		position: relative;
+	}
+
+	.proj-sidebar::-webkit-scrollbar {
+		display: none;
 	}
 
 	.proj-indicator {
 		position: absolute;
-		left: -8px;
-		top: 0;
-		width: 1.5px;
-		height: 0;
+		left: 0;
+		bottom: 0;
+		top: auto;
+		width: 0;
+		height: 1.5px;
 		background: var(--color-brand-pink);
 		pointer-events: none;
 	}
@@ -327,6 +336,7 @@ const firstPrimaryLink = first.links.find(l => !l.disabled);
 	.proj-sidebar-item {
 		display: flex;
 		flex-direction: column;
+		flex-shrink: 0;
 		background: none;
 		border: none;
 		padding: 0;
@@ -609,40 +619,4 @@ const firstPrimaryLink = first.links.find(l => !l.disabled);
 		);
 	}
 	:root[data-theme='dark'] .proj-line-v { background: #38333b; }
-
-	/* ── Mobile ── */
-	@media (max-width: 44rem) {
-		.proj-layout {
-			flex-direction: column;
-			gap: 1.25rem;
-		}
-
-		.proj-sidebar {
-			flex: none;
-			flex-direction: row;
-			flex-wrap: nowrap;
-			width: 100%;
-			overflow-x: auto;
-			-webkit-overflow-scrolling: touch;
-			scrollbar-width: none;
-			gap: 2.5rem;
-			padding-bottom: 8px;
-		}
-
-		.proj-sidebar::-webkit-scrollbar {
-			display: none;
-		}
-
-		.proj-sidebar-item {
-			flex-shrink: 0;
-		}
-
-		.proj-indicator {
-			left: 0;
-			bottom: 0;
-			top: auto;
-			width: 0;
-			height: 1.5px;
-		}
-	}
 </style>
